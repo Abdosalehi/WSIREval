@@ -1,0 +1,167 @@
+{
+  "inferential_unit": "patient",
+  "methods": [
+    "HSHR",
+    "RetCCL",
+    "RetCCL-R",
+    "SISH",
+    "SISH-R",
+    "Yottixel"
+  ],
+  "class_counts": {
+    "site": {
+      "Uterus": 562,
+      "Cervix": 269,
+      "Ovary": 106
+    },
+    "diagnosis": {
+      "UCEC": 505,
+      "UCS": 57,
+      "CESC": 269,
+      "OV": 106
+    }
+  },
+  "endpoints": [
+    {
+      "metric": "Top-1 accuracy",
+      "source_metric": "Hit",
+      "K": 1
+    },
+    {
+      "metric": "NDCG",
+      "source_metric": "NDCG",
+      "K": 3
+    },
+    {
+      "metric": "mAP",
+      "source_metric": "mAP",
+      "K": 3
+    },
+    {
+      "metric": "MRR",
+      "source_metric": "MRR",
+      "K": 3
+    },
+    {
+      "metric": "mMV",
+      "source_metric": "mMV",
+      "K": 3
+    },
+    {
+      "metric": "NDCG",
+      "source_metric": "NDCG",
+      "K": 5
+    },
+    {
+      "metric": "mAP",
+      "source_metric": "mAP",
+      "K": 5
+    },
+    {
+      "metric": "MRR",
+      "source_metric": "MRR",
+      "K": 5
+    },
+    {
+      "metric": "mMV",
+      "source_metric": "mMV",
+      "K": 5
+    },
+    {
+      "metric": "NDCG",
+      "source_metric": "NDCG",
+      "K": 10
+    },
+    {
+      "metric": "mAP",
+      "source_metric": "mAP",
+      "K": 10
+    },
+    {
+      "metric": "MRR",
+      "source_metric": "MRR",
+      "K": 10
+    },
+    {
+      "metric": "mMV",
+      "source_metric": "mMV",
+      "K": 10
+    }
+  ],
+  "descriptive_K": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "families": {
+    "macro": 390,
+    "per_class": 1365,
+    "alias_deduplication": false,
+    "BH_q": 0.05,
+    "correction": "One BH correction over all 390 macro p-values; a separate correction over all 1365 per-class p-values. No further splitting. Families are not claimed independent."
+  },
+  "primary_effect": "Mean patient-level paired difference A-B; positive favors A",
+  "method_pair_order": "Lexicographic combinations of the recorded method order",
+  "macro_effect": "Arithmetic mean of within-class mean paired differences; 3 site classes or 4 diagnosis classes",
+  "uterine_weight": {
+    "site": 0.3333333333333333,
+    "diagnosis": 0.5
+  },
+  "secondary_location": "Hodges-Lehmann, descriptive only; not the permutation or CI estimand",
+  "sign_flip": {
+    "test": "Two-sided patient-level paired sign-flip of mean paired differences, with fixed equal-class weights for macro",
+    "assumption": "Under H0, the joint paired-difference distribution is invariant under patient-wise sign flips; paired differences are symmetric about zero under the sign-flip model.",
+    "monte_carlo_permutations": 100000,
+    "exact_when": "2**n_informative <= 100000",
+    "zero_tolerance": 1e-12,
+    "informative_definition": "abs(d_p) > 1e-12; at-or-below-tolerance values set to zero for sign-flip enumeration only, observed effect remains unmodified",
+    "extremeness": "abs(T_permuted) >= abs(T_observed) - 1e-12, using the same tolerance-adjusted vector for both test statistics",
+    "monte_carlo_p": "(n_extreme+1)/(100000+1)",
+    "exact_p": "n_extreme / 2**n_informative",
+    "all_zero_p": 1.0,
+    "seed": 2026091701,
+    "bit_generator": "PCG64",
+    "stream_rule": "SeedSequence([2026091701, hypothesis_index]); fixed order: macro then per-class, site then diagnosis, classes in recorded order, endpoints in recorded order, method combinations in recorded order"
+  },
+  "bootstrap": {
+    "n_resamples": 2000,
+    "CI": "95% percentile [2.5,97.5]; pointwise, not simultaneous or multiplicity-adjusted",
+    "percentile_method": "linear",
+    "stratification": "Patient resampling with replacement within each task class; all methods/endpoints share indices",
+    "seed": 2026091702,
+    "bit_generator": "PCG64",
+    "canonical_strata": [
+      "Uterus",
+      "Cervix/CESC",
+      "Ovary/OV",
+      "UCEC",
+      "UCS"
+    ],
+    "generator": "For stratum index i: default_rng(SeedSequence([2026091702,i])).integers(0,n_patients,size=(2000,n_patients)); patient IDs sorted lexicographically",
+    "alias_rule": "Cervix/CESC and Ovary/OV share bootstrap indices, but remain distinct hypotheses; Uterus is sampled as a single site stratum",
+    "reuse": "Generate once in Primary Inference and save indices with hashes; Ranking Stability reuses these indices, while Depth Sensitivity and Native Profiles use the resulting saved ranking replicates."
+  },
+  "input_schema": [
+    "task",
+    "method",
+    "patient_id",
+    "class",
+    "K",
+    "Hit",
+    "Precision",
+    "Recall",
+    "mAP",
+    "MRR",
+    "NDCG",
+    "F1",
+    "mMV"
+  ],
+  "input_rows": 112440
+}

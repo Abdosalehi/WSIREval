@@ -1,0 +1,6 @@
+# Runtime dependencies.
+# Input and execution contracts: docs/input_format.md.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11  # stats.false_discovery_control is required for the original BH cross-check
+threadpoolctl>=3.1

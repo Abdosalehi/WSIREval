@@ -1,0 +1,77 @@
+# Private planning, inputs, regression and generated results
+/_planning/
+/data/
+/inputs/
+/private/
+/_private/
+/scratch/
+/regression/
+/results/**
+*.csv
+*.tsv
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.parquet
+*.h5
+*.hdf5
+*.xlsx
+*.xls
+*.feather
+*.svs
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+*.log
+*.tmp
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
+
+# Preserve the empty output directory scaffold only.
+!/results/.gitkeep
+
+# Generated validation/provenance files can contain private paths and hashes.
+*_validation.json
+*_metadata.json
+*_definitions.json
+phaseD_conceptual_map.json
+indicator_conceptual_map.json
+resolved_inputs.json
+step3_reporting_values.json
+step4a_reporting_summary.json
+# Retired method-summary JSON remains excluded as historical generated evidence.
+step6_method_summary.json
+smaa_interpretation_notes.txt
+
+# Local credentials and copied archives are never release artifacts.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+service-account*.json
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar

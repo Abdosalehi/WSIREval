@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "seed": 2026091903,
+  "n_simulations": 1000,
+  "permutations": 10000,
+  "alpha": 0.05,
+  "target": 0.8,
+  "tolerance": 1e-12,
+  "delta_grid": [
+    0.0,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "prospective_deltas": [
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.1
+  ],
+  "n_grid": [
+    250,
+    500,
+    750,
+    937,
+    1250,
+    1500,
+    2000,
+    2500,
+    3000
+  ],
+  "default_simulation_batch_size": 32,
+  "allowed_simulation_batch_sizes": [
+    1,
+    8,
+    16,
+    32,
+    64
+  ],
+  "sign_cache_bytes": 402653184,
+  "mde_nonmonotonic_policy": "joint",
+  "max_unreviewed_hours": 24.0,
+  "residual_model": "Within-class centered paired residuals sampled with replacement; common absolute shift in every class; no clipping.",
+  "detection_rule": "Raw two-sided p<0.05, no BH.",
+  "prospective_allocation": "Largest remainders from diagnosis proportions505/57/269/106 over937; site derived by nesting.",
+  "rng": "SHA256 design-sensitivity seed keys for residuals; shared-weight-sign-v1 cache keys; primary-inference PCG64 sign batches/exact fallback retained."
+}
